@@ -9,7 +9,6 @@ COC跑团AI系统 - Flask主应用程序 (修复版本)
 from flask import Flask, request, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
-from flask_migrate import Migrate
 from datetime import datetime
 import os
 import logging
@@ -30,9 +29,6 @@ CORS(app, resources={
 
 # 初始化数据库
 db = SQLAlchemy(app)
-
-# 初始化数据库迁移
-migrate = Migrate(app, db)
 
 # 配置日志
 logging.basicConfig(
@@ -418,7 +414,7 @@ def create_game_log():
             character_id=data.get('character_id'),
             log_type=data['log_type'],
             content=data['content'],
-            metadata=data.get('metadata', {})
+            extra_data=data.get('metadata', {})
         )
         
         db.session.add(log)
@@ -532,14 +528,10 @@ def bad_request(error):
 
 # ==================== 应用初始化 ====================
 
-@app.before_first_request
-def create_tables():
-    """首次请求前创建数据库表"""
+def init_default_configs():
+    """初始化默认配置"""
     from models import Config as ConfigModel
     try:
-        db.create_all()
-        logger.info("数据库表创建完成")
-        
         # 初始化默认配置
         default_configs = [
             {'key': 'system_name', 'value': 'COC跑团AI系统', 'description': '系统名称'},
@@ -562,8 +554,19 @@ def create_tables():
         logger.info("默认配置初始化完成")
         
     except Exception as e:
-        logger.error(f"数据库初始化失败: {str(e)}")
+        logger.error(f"默认配置初始化失败: {str(e)}")
         db.session.rollback()
+
+# 仅在直接运行时初始化
+if __name__ == '__main__':
+    # 应用上下文初始化
+    with app.app_context():
+        try:
+            db.create_all()
+            logger.info("数据库表创建完成")
+            init_default_configs()
+        except Exception as e:
+            logger.error(f"应用初始化失败: {str(e)}")
 
 # ==================== 主程序入口 ====================
 

@@ -209,19 +209,19 @@ class GameLog(db.Model):
     character_id = db.Column(db.Integer, db.ForeignKey('characters.id'), comment='相关角色ID')
     
     # 元数据
-    metadata = db.Column(JSON, comment='额外元数据')
+    extra_data = db.Column(JSON, comment='额外元数据')
     
     # 系统字段
     created_at = db.Column(db.DateTime, default=datetime.now, comment='创建时间')
     is_active = db.Column(db.Boolean, default=True, comment='是否激活')
     
-    def __init__(self, session_id, log_type, content, character_id=None, metadata=None):
+    def __init__(self, session_id, log_type, content, character_id=None, extra_data=None):
         """初始化游戏日志对象"""
         self.session_id = session_id
         self.log_type = log_type
         self.content = content
         self.character_id = character_id
-        self.metadata = metadata or {}
+        self.extra_data = extra_data or {}
     
     def to_dict(self):
         """转换为字典格式"""
@@ -231,7 +231,7 @@ class GameLog(db.Model):
             'content': self.content,
             'session_id': self.session_id,
             'character_id': self.character_id,
-            'metadata': self.metadata,
+            'metadata': self.extra_data,
             'created_at': self.created_at.isoformat() if self.created_at else None,
             'is_active': self.is_active
         }

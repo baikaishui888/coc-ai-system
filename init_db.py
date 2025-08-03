@@ -12,25 +12,24 @@ from datetime import datetime
 import json
 
 def init_database():
-    """初始化数据库"""
-    with app.app_context():
-        print("开始初始化数据库...")
-        
-        # 删除所有表（如果存在）
-        db.drop_all()
-        print("删除旧数据库表完成")
-        
-        # 创建所有表
-        db.create_all()
-        print("创建数据库表完成")
-        
-        # 添加默认配置
-        create_default_configs()
-        
-        # 添加示例数据（可选）
-        create_sample_data()
-        
-        print("数据库初始化完成！")
+    """初始化数据库"""  
+    print("开始初始化数据库...")
+    
+    # 删除所有表（如果存在）
+    db.drop_all()
+    print("删除旧数据库表完成")
+    
+    # 创建所有表
+    db.create_all()
+    print("创建数据库表完成")
+    
+    # 添加默认配置
+    create_default_configs()
+    
+    # 添加示例数据（可选）
+    create_sample_data()
+    
+    print("数据库初始化完成！")
 
 def create_default_configs():
     """创建默认系统配置"""
@@ -247,7 +246,7 @@ def create_sample_data():
             character_id=log_data.get('character_id'),
             log_type=log_data['log_type'],
             content=log_data['content'],
-            metadata=log_data['metadata']
+            extra_data=log_data['metadata']
         )
         db.session.add(game_log)
     
@@ -268,54 +267,53 @@ def backup_database():
     import shutil
     from datetime import datetime
     
-    with app.app_context():
-        db_path = app.config['SQLALCHEMY_DATABASE_URI'].replace('sqlite:///', '')
-        if db_path.startswith('/'):
-            db_path = db_path[1:]  # 移除开头的斜杠
-        
-        backup_name = f"coc_system_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
-        
-        try:
-            shutil.copy2(db_path, backup_name)
-            print(f"数据库备份完成：{backup_name}")
-        except FileNotFoundError:
-            print("数据库文件不存在，无法备份")
-        except Exception as e:
-            print(f"备份失败：{str(e)}")
+    db_path = app.config['SQLALCHEMY_DATABASE_URI'].replace('sqlite:///', '')
+    if db_path.startswith('/'):
+        db_path = db_path[1:]  # 移除开头的斜杠
+    
+    backup_name = f"coc_system_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
+    
+    try:
+        shutil.copy2(db_path, backup_name)
+        print(f"数据库备份完成：{backup_name}")
+    except FileNotFoundError:
+        print("数据库文件不存在，无法备份")
+    except Exception as e:
+        print(f"备份失败：{str(e)}")
 
 def show_stats():
     """显示数据库统计信息"""
-    with app.app_context():
-        character_count = Character.query.count()
-        campaign_count = Campaign.query.count()
-        session_count = Session.query.count()
-        log_count = GameLog.query.count()
-        config_count = Config.query.count()
-        
-        print("\n=== 数据库统计信息 ===")
-        print(f"角色数量：{character_count}")
-        print(f"战役数量：{campaign_count}")
-        print(f"会话数量：{session_count}")
-        print(f"日志数量：{log_count}")
-        print(f"配置项目：{config_count}")
-        print("=" * 25)
+    character_count = Character.query.count()
+    campaign_count = Campaign.query.count()
+    session_count = Session.query.count()
+    log_count = GameLog.query.count()
+    config_count = Config.query.count()
+    
+    print("\n=== 数据库统计信息 ===")
+    print(f"角色数量：{character_count}")
+    print(f"战役数量：{campaign_count}")
+    print(f"会话数量：{session_count}")
+    print(f"日志数量：{log_count}")
+    print(f"配置项目：{config_count}")
+    print("=" * 25)
 
 if __name__ == '__main__':
     import sys
     
-    if len(sys.argv) > 1:
-        command = sys.argv[1]
-        
-        if command == 'init':
-            init_database()
-        elif command == 'reset':
-            reset_database()
-        elif command == 'backup':
-            backup_database()
-        elif command == 'stats':
-            show_stats()
+    with app.app_context():
+        if len(sys.argv) > 1:
+            command = sys.argv[1]
+            
+            if command == 'init':
+                init_database()
+            elif command == 'reset':
+                reset_database()
+            elif command == 'backup':
+                backup_database()
+            elif command == 'stats':
+                show_stats()
+            else:
+                print("可用命令：init, reset, backup, stats")
         else:
-            print("可用命令：init, reset, backup, stats")
-    else:
-        # 默认执行初始化
-        init_database()
+            # 默认执行初始化
+            init_database()
