@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COC跑团AI系统</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/ai-styles.css">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+</head>
+<body>
+    <div id="app">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1>COC跑团AI系统</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="#characters" class="nav-link">角色管理</a>
+                    <a href="#campaigns" class="nav-link">战役管理</a>
+                    <a href="#sessions" class="nav-link">会话管理</a>
+                    <a href="#ai-chat" class="nav-link">AI助手</a>
+                    <a href="#settings" class="nav-link">系统设置</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎页面 -->
+            <div id="welcome-section" class="section">
+                <div class="welcome-container">
+                    <h2>欢迎使用COC跑团AI系统</h2>
+                    <p>这是一个专为克苏鲁的呼唤(Call of Cthulhu)桌面角色扮演游戏设计的AI辅助系统</p>
+                    
+                    <div class="feature-cards">
+                        <div class="card">
+                            <h3>角色管理</h3>
+                            <p>创建和管理游戏角色，包括属性、技能和装备</p>
+                            <button class="btn-primary" onclick="showSection('characters')">开始使用</button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>战役管理</h3>
+                            <p>组织游戏战役，管理剧情进程和游戏设置</p>
+                            <button class="btn-primary" onclick="showSection('campaigns')">开始使用</button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>AI智能助手</h3>
+                            <p>多Agent协作，提供GM辅助、规则判定、NPC扮演等AI功能</p>
+                            <button class="btn-primary" onclick="showAIChat()">开始使用</button>
+                        </div>
+                    </div>
+                    
+                    <div class="system-status">
+                        <h4>系统状态</h4>
+                        <div id="status-info">
+                            <div class="status-item">
+                                <span class="status-label">后端服务：</span>
+                                <span id="backend-status" class="status-value">检查中...</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">数据库：</span>
+                                <span id="database-status" class="status-value">检查中...</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">API版本：</span>
+                                <span id="api-version" class="status-value">v1.0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 角色管理页面 -->
+            <div id="characters-section" class="section" style="display: none;">
+                <div class="section-header">
+                    <h2>角色管理</h2>
+                    <button class="btn-primary" onclick="showCreateCharacterForm()">创建新角色</button>
+                </div>
+                
+                <div class="content-container">
+                    <div id="characters-list" class="items-grid">
+                        <!-- 角色列表将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 战役管理页面 -->
+            <div id="campaigns-section" class="section" style="display: none;">
+                <div class="section-header">
+                    <h2>战役管理</h2>
+                    <button class="btn-primary" onclick="showCreateCampaignForm()">创建新战役</button>
+                </div>
+                
+                <div class="content-container">
+                    <div id="campaigns-list" class="items-grid">
+                        <!-- 战役列表将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 会话管理页面 -->
+            <div id="sessions-section" class="section" style="display: none;">
+                <div class="section-header">
+                    <h2>会话管理</h2>
+                    <button class="btn-primary" onclick="showCreateSessionForm()">创建新会话</button>
+                </div>
+                
+                <div class="content-container">
+                    <div id="sessions-list" class="items-grid">
+                        <!-- 会话列表将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI助手页面 -->
+            <div id="ai-chat-section" class="section" style="display: none;">
+                <div class="section-header">
+                    <h2>AI智能助手</h2>
+                    <div class="ai-controls">
+                        <button class="btn-secondary" onclick="showAIConfig()">配置AI</button>
+                        <button class="btn-primary" onclick="showAIChat()">启动对话</button>
+                    </div>
+                </div>
+                
+                <div class="content-container">
+                    <div class="ai-overview">
+                        <div class="ai-feature-cards">
+                            <div class="ai-card">
+                                <div class="ai-card-icon">🎭</div>
+                                <h4>GM助手</h4>
+                                <p>协助创建剧情、场景描述、NPC互动</p>
+                                <div class="ai-card-stats">
+                                    <span class="stat-item">创意模式</span>
+                                    <span class="stat-value">85%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-card">
+                                <div class="ai-card-icon">📖</div>
+                                <h4>规则助手</h4>
+                                <p>解答COC规则、技能检定、属性计算</p>
+                                <div class="ai-card-stats">
+                                    <span class="stat-item">准确模式</span>
+                                    <span class="stat-value">30%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-card">
+                                <div class="ai-card-icon">🎎</div>
+                                <h4>NPC助手</h4>
+                                <p>角色扮演、对话生成、性格模拟</p>
+                                <div class="ai-card-stats">
+                                    <span class="stat-item">角色模式</span>
+                                    <span class="stat-value">90%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-card">
+                                <div class="ai-card-icon">💡</div>
+                                <h4>玩家助手</h4>
+                                <p>策略建议、行动指导、游戏辅助</p>
+                                <div class="ai-card-stats">
+                                    <span class="stat-item">平衡模式</span>
+                                    <span class="stat-value">60%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-status-panel">
+                            <h4>系统状态</h4>
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span class="status-label">API连接:</span>
+                                    <span id="ai-api-status" class="status-value">未配置</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">活跃Agent:</span>
+                                    <span id="active-agents-count" class="status-value">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">工作流状态:</span>
+                                    <span id="workflow-status" class="status-value">待初始化</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">消息缓存:</span>
+                                    <span id="message-cache-count" class="status-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-quick-start">
+                            <h4>快速开始</h4>
+                            <div class="quick-start-steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>配置API提供商</h5>
+                                        <p>选择并配置您的LLM API服务</p>
+                                        <button class="btn-outline" onclick="showAIConfig()">立即配置</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>测试连接</h5>
+                                        <p>确保API连接正常工作</p>
+                                        <button class="btn-outline" onclick="testAIConnection()">测试连接</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>开始对话</h5>
+                                        <p>与AI助手开始智能对话</p>
+                                        <button class="btn-outline" onclick="showAIChat()">启动聊天</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设置页面 -->
+            <div id="settings-section" class="section" style="display: none;">
+                <div class="section-header">
+                    <h2>系统设置</h2>
+                    <button class="btn-primary" onclick="showAIConfig()">AI配置</button>
+                </div>
+                
+                <div class="content-container">
+                    <div class="settings-tabs">
+                        <nav class="settings-tab-nav">
+                            <button class="settings-tab active" data-tab="general">常规设置</button>
+                            <button class="settings-tab" data-tab="ai">AI设置</button>
+                            <button class="settings-tab" data-tab="data">数据管理</button>
+                        </nav>
+                        
+                        <div class="settings-tab-content">
+                            <div class="settings-panel active" id="general-settings">
+                                <div id="settings-content">
+                                    <!-- 常规设置内容将通过JavaScript动态加载 -->
+                                </div>
+                                <button class="btn-primary" onclick="saveSettings()">保存设置</button>
+                            </div>
+                            
+                            <div class="settings-panel" id="ai-settings">
+                                <div class="ai-settings-grid">
+                                    <div class="ai-setting-card">
+                                        <h4>🔑 API配置</h4>
+                                        <p>配置您的AI服务提供商和API密钥</p>
+                                        <div class="setting-status">
+                                            <span class="status-indicator" id="api-config-status"></span>
+                                            <span id="api-provider-name">未配置</span>
+                                        </div>
+                                        <button class="btn-secondary" onclick="showAIConfig()">配置API</button>
+                                    </div>
+                                    
+                                    <div class="ai-setting-card">
+                                        <h4>🤖 Agent设置</h4>
+                                        <p>自定义AI助手的行为和响应风格</p>
+                                        <div class="setting-status">
+                                            <span class="status-indicator" id="agent-config-status"></span>
+                                            <span id="agent-config-summary">使用默认配置</span>
+                                        </div>
+                                        <button class="btn-secondary" onclick="showAIConfig('agent-config')">调整Agent</button>
+                                    </div>
+                                    
+                                    <div class="ai-setting-card">
+                                        <h4>🎯 模型选择</h4>
+                                        <p>为不同Agent选择最适合的AI模型</p>
+                                        <div class="setting-status">
+                                            <span class="status-indicator" id="model-config-status"></span>
+                                            <span id="model-config-summary">自动选择</span>
+                                        </div>
+                                        <button class="btn-secondary" onclick="showAIConfig('model-config')">选择模型</button>
+                                    </div>
+                                    
+                                    <div class="ai-setting-card">
+                                        <h4>🛡️ 安全设置</h4>
+                                        <p>管理API密钥存储和访问安全</p>
+                                        <div class="setting-status">
+                                            <span class="status-indicator success" id="security-config-status"></span>
+                                            <span id="security-config-summary">已加密存储</span>
+                                        </div>
+                                        <button class="btn-secondary" onclick="showAIConfig('security-config')">安全配置</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="ai-system-info">
+                                    <h4>系统信息</h4>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <label>工作流版本:</label>
+                                            <span id="workflow-version">1.0.0</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>支持的模型:</label>
+                                            <span id="supported-models">GPT-3.5, GPT-4, Claude</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>最后配置时间:</label>
+                                            <span id="last-config-time">未配置</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>消息处理数:</label>
+                                            <span id="message-count">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-panel" id="data-settings">
+                                <div class="data-management">
+                                    <div class="data-section">
+                                        <h4>数据导出</h4>
+                                        <div class="export-options">
+                                            <button class="btn-secondary" onclick="app.exportData('all')">导出所有数据</button>
+                                            <button class="btn-secondary" onclick="app.exportData('characters')">导出角色数据</button>
+                                            <button class="btn-secondary" onclick="app.exportData('campaigns')">导出战役数据</button>
+                                            <button class="btn-secondary" onclick="exportAIData()">导出AI配置</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="data-section">
+                                        <h4>数据清理</h4>
+                                        <div class="clear-options">
+                                            <button class="btn-warning" onclick="clearAIChatHistory()">清空AI对话历史</button>
+                                            <button class="btn-warning" onclick="clearAICache()">清空AI缓存</button>
+                                            <button class="btn-danger" onclick="resetAIConfig()">重置AI配置</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="data-section">
+                                        <h4>系统重置</h4>
+                                        <p class="warning-text">⚠️ 以下操作将删除所有数据，请谨慎操作</p>
+                                        <button class="btn-danger" onclick="app.resetSystem()">重置整个系统</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 模态框 -->
+        <div id="modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="modal-body">
+                    <!-- 模态框内容 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息提示 -->
+        <div id="message" class="message" style="display: none;">
+            <span id="message-text"></span>
+            <button onclick="hideMessage()">×</button>
+        </div>
+    </div>
+
+    <!-- 加载JavaScript文件 -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/ui.js"></script>
+    <script src="/static/js/characters.js"></script>
+    <script src="/static/js/campaigns.js"></script>
+    <script src="/static/js/sessions.js"></script>
+    
+    <!-- AI系统模块 -->
+    <script src="/static/js/llm-client.js"></script>
+    <script src="/static/js/agent-system.js"></script>
+    <script src="/static/js/agent-workflow.js"></script>
+    <script src="/static/js/ai-chat-interface.js"></script>
+    <script src="/static/js/ai-config-interface.js"></script>
+    <script src="/static/js/ai-integration.js"></script>
+    
+    <!-- 主应用 -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
