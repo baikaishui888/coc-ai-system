@@ -1,0 +1,10 @@
+// 创建基础.gitignore规则
+__pycache__/
+*.pyc
+*.log
+.env
+.vscode/
+data/cache/
+*.tmp
+*.bak
+.venv
