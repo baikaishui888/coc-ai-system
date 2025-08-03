@@ -1,0 +1,458 @@
+{
+  "tasks": [
+    {
+      "id": "80239a40-a403-4aa3-8b68-25941d4cce92",
+      "name": "项目基础架构搭建",
+      "description": "搭建COC跑团AI系统的基础项目架构，包括前后端项目初始化、目录结构设计、基础配置文件创建、开发环境配置。建立四层架构的目录结构，配置Vue3+Vite前端开发环境和Flask后端环境，设置TypeScript配置和代码规范。",
+      "notes": "确保目录结构清晰，遵循四层架构模式，配置好开发工具链",
+      "status": "pending",
+      "dependencies": [],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "package.json",
+          "type": "CREATE",
+          "description": "前端依赖配置文件"
+        },
+        {
+          "path": "frontend/vite.config.ts",
+          "type": "CREATE",
+          "description": "Vite构建配置"
+        },
+        {
+          "path": "backend/app.py",
+          "type": "CREATE",
+          "description": "Flask应用入口"
+        },
+        {
+          "path": "backend/requirements.txt",
+          "type": "CREATE",
+          "description": "Python依赖配置"
+        },
+        {
+          "path": "tsconfig.json",
+          "type": "CREATE",
+          "description": "TypeScript配置"
+        },
+        {
+          "path": "README.md",
+          "type": "CREATE",
+          "description": "项目说明文档"
+        }
+      ],
+      "implementationGuide": "1. 创建项目根目录结构：frontend/、backend/、data/、config/；2. 前端：使用create-vue创建Vue3+TS项目，配置Vite、Pinia、Element Plus、Axios；3. 后端：创建Flask应用结构，配置Flask-CORS、Flask-SQLAlchemy；4. 配置文件：创建开发/生产环境配置，设置TypeScript配置；5. 开发工具：配置ESLint、Prettier、pre-commit hooks；6. 创建基础README和部署脚本模板。",
+      "verificationCriteria": "项目结构完整，前后端环境搭建成功，能够正常启动开发服务器，代码规范工具配置正确，基础配置文件齐全",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "59473833-5895-4e48-8a66-a5c9ad8db785",
+      "name": "COC游戏规则引擎实现",
+      "description": "实现COC游戏系统的核心规则引擎，包括角色属性系统、技能系统、检定机制、理智系统、战斗系统和骰子系统。构建完整的COC规则数据模型和计算逻辑，支持角色创建、技能检定、理智检定、战斗计算等核心功能。",
+      "notes": "严格遵循COC 7版规则，确保计算逻辑准确，提供完整的数据验证",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "80239a40-a403-4aa3-8b68-25941d4cce92"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "frontend/src/engines/rulesEngine.ts",
+          "type": "CREATE",
+          "description": "规则引擎核心逻辑"
+        },
+        {
+          "path": "frontend/src/engines/diceEngine.ts",
+          "type": "CREATE",
+          "description": "骰子系统实现"
+        },
+        {
+          "path": "frontend/src/models/character.ts",
+          "type": "CREATE",
+          "description": "角色数据模型"
+        },
+        {
+          "path": "frontend/src/models/skill.ts",
+          "type": "CREATE",
+          "description": "技能数据模型"
+        },
+        {
+          "path": "backend/data/rules.json",
+          "type": "CREATE",
+          "description": "COC规则数据"
+        },
+        {
+          "path": "backend/data/skills.json",
+          "type": "CREATE",
+          "description": "技能数据配置"
+        },
+        {
+          "path": "backend/data/occupations.json",
+          "type": "CREATE",
+          "description": "职业数据配置"
+        }
+      ],
+      "implementationGuide": "1. 数据模型设计：定义Character、Skill、Attribute接口，创建COC标准属性(STR/CON/POW等)和技能列表；2. 骰子引擎：实现d100检定系统、多面骰系统、特殊骰子规则；3. 检定系统：实现普通/困难/极难检定、对抗检定、组合检定；4. 理智系统：理智值计算、理智检定、疯狂症状触发机制；5. 战斗系统：先攻计算、伤害计算、护甲系统；6. 规则数据：创建COC规则JSON数据文件，包含技能列表、职业数据、武器装备信息。",
+      "verificationCriteria": "规则引擎能正确执行COC标准检定，角色属性计算准确，理智系统工作正常，战斗计算符合规则，数据模型完整且类型安全",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "551d7141-b2b8-4d05-bfd7-456024c7975c",
+      "name": "多Agent智能体架构实现",
+      "description": "构建多Agent智能体协作系统，实现Agent基类架构、具体Agent实现(GM、规则、NPC、辅助Agent)、Agent间通信机制、工作流编排系统。建立事件驱动的Agent协作模式，支持异步消息处理、状态同步和错误恢复。",
+      "notes": "确保Agent间通信高效可靠，支持错误处理和降级策略，状态同步及时准确",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "80239a40-a403-4aa3-8b68-25941d4cce92"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "frontend/src/agents/baseAgent.ts",
+          "type": "CREATE",
+          "description": "Agent基类定义"
+        },
+        {
+          "path": "frontend/src/agents/gmAgent.ts",
+          "type": "CREATE",
+          "description": "GM智能体实现"
+        },
+        {
+          "path": "frontend/src/agents/rulesAgent.ts",
+          "type": "CREATE",
+          "description": "规则智能体实现"
+        },
+        {
+          "path": "frontend/src/agents/npcAgent.ts",
+          "type": "CREATE",
+          "description": "NPC智能体实现"
+        },
+        {
+          "path": "frontend/src/agents/assistantAgent.ts",
+          "type": "CREATE",
+          "description": "辅助智能体实现"
+        },
+        {
+          "path": "frontend/src/utils/eventBus.ts",
+          "type": "CREATE",
+          "description": "事件总线实现"
+        },
+        {
+          "path": "frontend/src/engines/workflowEngine.ts",
+          "type": "CREATE",
+          "description": "工作流编排引擎"
+        },
+        {
+          "path": "frontend/src/stores/agentStore.ts",
+          "type": "CREATE",
+          "description": "Agent状态管理"
+        }
+      ],
+      "implementationGuide": "1. BaseAgent基类：定义Agent通用接口，实现消息处理、状态管理、生命周期管理；2. 具体Agent实现：GMAgent(剧情推进)、RulesAgent(规则裁判)、NPCAgent(角色扮演)、AssistantAgent(玩家辅助)；3. 事件总线：实现EventBus，支持消息路由、订阅发布模式；4. 消息队列：基于Promise的异步消息处理，支持优先级和超时；5. 工作流引擎：Agent协调机制，支持串行和并行执行；6. 状态管理：Agent状态同步到Pinia store，维护全局一致性。",
+      "verificationCriteria": "Agent系统能正常工作，消息传递准确及时，工作流编排正确，状态同步无误，错误处理机制完善，支持Agent动态激活和停用",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "83f64228-2572-467f-b9c7-3f23b3913b4d",
+      "name": "LLM API客户端和安全架构",
+      "description": "实现纯前端LLM API调用系统，包括安全的API密钥管理、CORS处理、请求重试机制、错误处理和降级策略。支持多种LLM API(OpenAI、Claude等)，提供统一的调用接口和配置管理。",
+      "notes": "重点关注API密钥安全，确保重试机制稳定可靠，提供良好的错误提示和用户体验",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "80239a40-a403-4aa3-8b68-25941d4cce92"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "frontend/src/services/llmClient.ts",
+          "type": "CREATE",
+          "description": "LLM API客户端"
+        },
+        {
+          "path": "frontend/src/services/configService.ts",
+          "type": "CREATE",
+          "description": "配置管理服务"
+        },
+        {
+          "path": "frontend/src/utils/security.ts",
+          "type": "CREATE",
+          "description": "安全工具类"
+        },
+        {
+          "path": "frontend/src/utils/retry.ts",
+          "type": "CREATE",
+          "description": "重试机制实现"
+        },
+        {
+          "path": "frontend/src/types/llm.ts",
+          "type": "CREATE",
+          "description": "LLM相关类型定义"
+        },
+        {
+          "path": "frontend/src/stores/configStore.ts",
+          "type": "CREATE",
+          "description": "配置状态管理"
+        }
+      ],
+      "implementationGuide": "1. LLM客户端：创建统一的LLMClient类，支持多种API接口，实现请求/响应标准化；2. 安全管理：API密钥加密存储，设备指纹生成，请求签名验证；3. 配置服务：支持多API配置切换，base URL自定义，参数配置管理；4. 重试策略：指数退避算法，错误分类处理，Circuit Breaker模式；5. CORS处理：代理配置，跨域请求处理，安全头设置；6. 降级机制：API故障时的备用方案，离线模式支持；7. 流式响应：支持SSE或WebSocket的流式API调用。",
+      "verificationCriteria": "LLM API调用成功，API密钥安全存储，重试机制工作正常，错误处理完善，支持多API配置，CORS问题解决，流式响应正常",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "c00944d2-3156-4c86-ae1c-c4bd108e727e",
+      "name": "游戏状态管理和数据持久化",
+      "description": "实现复杂的游戏状态管理系统，包括Pinia状态store设计、状态快照和回滚机制、本地存储管理、SQLite数据库集成。构建完整的数据流架构，支持游戏状态的实时更新、历史记录和数据恢复。",
+      "notes": "确保状态管理性能高效，数据一致性可靠，支持大量游戏数据的存储和检索",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "80239a40-a403-4aa3-8b68-25941d4cce92"
+        },
+        {
+          "taskId": "59473833-5895-4e48-8a66-a5c9ad8db785"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "frontend/src/stores/gameStore.ts",
+          "type": "CREATE",
+          "description": "游戏主状态管理"
+        },
+        {
+          "path": "frontend/src/stores/characterStore.ts",
+          "type": "CREATE",
+          "description": "角色状态管理"
+        },
+        {
+          "path": "frontend/src/stores/historyStore.ts",
+          "type": "CREATE",
+          "description": "历史记录状态"
+        },
+        {
+          "path": "frontend/src/services/storageService.ts",
+          "type": "CREATE",
+          "description": "存储服务"
+        },
+        {
+          "path": "frontend/src/utils/stateManager.ts",
+          "type": "CREATE",
+          "description": "状态快照管理"
+        },
+        {
+          "path": "backend/models/character.py",
+          "type": "CREATE",
+          "description": "角色数据模型"
+        },
+        {
+          "path": "backend/models/session.py",
+          "type": "CREATE",
+          "description": "会话数据模型"
+        },
+        {
+          "path": "backend/api/storage.py",
+          "type": "CREATE",
+          "description": "存储API接口"
+        }
+      ],
+      "implementationGuide": "1. 状态设计：定义GameState接口，包含session、characters、scenes、history等；2. Pinia Stores：创建gameStore、characterStore、historyStore等模块化状态；3. 状态快照：实现状态快照和回滚机制，支持游戏存档和读档；4. 本地存储：localStorage/sessionStorage管理，数据序列化和反序列化；5. 数据同步：前后端数据同步机制，增量更新和冲突解决；6. SQLite集成：后端数据库操作，角色数据、剧本数据持久化；7. 存储服务：统一的存储接口，支持本地和远程存储切换。",
+      "verificationCriteria": "状态管理运行稳定，数据持久化正常，快照和回滚功能正确，本地存储和数据库操作无误，数据同步机制可靠",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "00fbe698-3a73-4fdb-9e69-c2f000a5ca27",
+      "name": "核心游戏界面组件开发",
+      "description": "开发COC跑团系统的核心UI组件，包括游戏主界面、角色管理界面、骰子面板、技能检定界面、聊天交互界面。实现响应式设计和现代化用户体验，集成Element Plus组件库并自定义COC主题。",
+      "notes": "注重用户体验设计，确保界面美观易用，组件复用性好，性能优化到位",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "80239a40-a403-4aa3-8b68-25941d4cce92"
+        },
+        {
+          "taskId": "c00944d2-3156-4c86-ae1c-c4bd108e727e"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "frontend/src/components/game/GameInterface.vue",
+          "type": "CREATE",
+          "description": "游戏主界面组件"
+        },
+        {
+          "path": "frontend/src/components/character/CharacterSheet.vue",
+          "type": "CREATE",
+          "description": "角色表卡组件"
+        },
+        {
+          "path": "frontend/src/components/dice/DicePanel.vue",
+          "type": "CREATE",
+          "description": "骰子面板组件"
+        },
+        {
+          "path": "frontend/src/components/skill/SkillCheck.vue",
+          "type": "CREATE",
+          "description": "技能检定组件"
+        },
+        {
+          "path": "frontend/src/components/chat/ChatInterface.vue",
+          "type": "CREATE",
+          "description": "聊天界面组件"
+        },
+        {
+          "path": "frontend/src/components/common/Layout.vue",
+          "type": "CREATE",
+          "description": "布局组件"
+        },
+        {
+          "path": "frontend/src/styles/theme.scss",
+          "type": "CREATE",
+          "description": "COC主题样式"
+        },
+        {
+          "path": "frontend/src/styles/variables.scss",
+          "type": "CREATE",
+          "description": "CSS变量定义"
+        }
+      ],
+      "implementationGuide": "1. 游戏主界面：布局设计，集成聊天区、状态面板、操作面板；2. 角色管理：角色表卡界面，属性编辑，技能管理，装备管理；3. 骰子系统：可视化骰子动画，检定结果展示，骰子历史记录；4. 技能检定：技能选择界面，检定结果展示，成功率显示；5. 聊天界面：消息列表，AI对话气泡，多媒体消息支持；6. 响应式设计：适配桌面和平板设备，弹性布局；7. 主题定制：COC风格主题，暗色模式支持，自定义CSS变量。",
+      "verificationCriteria": "UI组件显示正常，交互流畅，响应式布局正确，主题样式美观，组件间数据传递正常，用户体验良好",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "41f6fff1-e1cb-4ec5-b17b-3060427b2f2b",
+      "name": "Agent-LLM集成和游戏逻辑整合",
+      "description": "将多Agent系统与LLM API集成，实现完整的COC游戏辅助逻辑。整合规则引擎、Agent系统、状态管理和UI组件，构建端到端的游戏流程，实现AI驱动的游戏体验。",
+      "notes": "确保AI响应准确相关，游戏流程顺畅，性能表现良好，错误处理完善",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "59473833-5895-4e48-8a66-a5c9ad8db785"
+        },
+        {
+          "taskId": "551d7141-b2b8-4d05-bfd7-456024c7975c"
+        },
+        {
+          "taskId": "83f64228-2572-467f-b9c7-3f23b3913b4d"
+        },
+        {
+          "taskId": "c00944d2-3156-4c86-ae1c-c4bd108e727e"
+        },
+        {
+          "taskId": "00fbe698-3a73-4fdb-9e69-c2f000a5ca27"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "frontend/src/engines/gameEngine.ts",
+          "type": "CREATE",
+          "description": "游戏引擎主控制器"
+        },
+        {
+          "path": "frontend/src/services/contextManager.ts",
+          "type": "CREATE",
+          "description": "上下文管理服务"
+        },
+        {
+          "path": "frontend/src/utils/promptTemplates.ts",
+          "type": "CREATE",
+          "description": "AI Prompt模板"
+        },
+        {
+          "path": "frontend/src/services/cacheManager.ts",
+          "type": "CREATE",
+          "description": "响应缓存管理"
+        },
+        {
+          "path": "frontend/src/composables/useGameLogic.ts",
+          "type": "CREATE",
+          "description": "游戏逻辑组合式函数"
+        },
+        {
+          "path": "frontend/src/types/gameplay.ts",
+          "type": "CREATE",
+          "description": "游戏流程类型定义"
+        }
+      ],
+      "implementationGuide": "1. Agent-LLM集成：各Agent与LLM客户端连接，实现个性化Prompt设计；2. 游戏流程整合：用户操作触发Agent响应，Agent调用规则引擎完成计算；3. 实时交互：实现玩家与AI的实时对话，技能检定的AI解析和建议；4. 上下文管理：维护游戏上下文，Agent记忆系统，长文本对话管理；5. 性能优化：批量API调用，响应缓存，防抖节流策略；6. 错误恢复：API失败时的fallback策略，用户操作的撤销重做；7. 测试验证：端到端测试流程，模拟完整游戏场景。",
+      "verificationCriteria": "Agent与LLM集成正常，游戏流程完整可用，AI响应质量高，性能表现良好，错误处理机制有效，用户体验流畅",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    },
+    {
+      "id": "92f4a9c6-4e17-4a13-b8d1-b676bb19480f",
+      "name": "后端API和部署配置",
+      "description": "完善Flask后端API接口，实现静态文件服务、数据API、配置管理等功能。配置生产环境部署方案，包括数据库初始化、环境配置、部署脚本和用户文档，确保系统易于安装和使用。",
+      "notes": "确保部署过程简单，文档清晰完整，系统稳定可靠",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "80239a40-a403-4aa3-8b68-25941d4cce92"
+        },
+        {
+          "taskId": "c00944d2-3156-4c86-ae1c-c4bd108e727e"
+        }
+      ],
+      "createdAt": "2025-08-03T13:39:35.465Z",
+      "updatedAt": "2025-08-03T13:39:35.465Z",
+      "relatedFiles": [
+        {
+          "path": "backend/api/characters.py",
+          "type": "CREATE",
+          "description": "角色管理API"
+        },
+        {
+          "path": "backend/api/scenarios.py",
+          "type": "CREATE",
+          "description": "剧本管理API"
+        },
+        {
+          "path": "backend/config/settings.py",
+          "type": "CREATE",
+          "description": "应用配置"
+        },
+        {
+          "path": "backend/database/migrations.py",
+          "type": "CREATE",
+          "description": "数据库迁移脚本"
+        },
+        {
+          "path": "deploy.sh",
+          "type": "CREATE",
+          "description": "部署脚本"
+        },
+        {
+          "path": "docker-compose.yml",
+          "type": "CREATE",
+          "description": "Docker部署配置"
+        },
+        {
+          "path": "docs/INSTALL.md",
+          "type": "CREATE",
+          "description": "安装指南"
+        },
+        {
+          "path": "docs/CONFIG.md",
+          "type": "CREATE",
+          "description": "配置说明"
+        }
+      ],
+      "implementationGuide": "1. Flask API完善：角色数据CRUD、剧本管理、规则查询、文件上传等接口；2. 静态文件服务：前端构建产物托管，静态资源优化，缓存策略；3. 数据库集成：SQLalchemy模型定义，数据迁移脚本，数据初始化；4. 配置管理：环境配置分离，配置文件模板，敏感信息处理；5. 部署脚本：一键部署自动化，依赖安装，服务启动；6. 用户文档：安装指南，配置说明，使用教程，故障排除；7. 系统优化：日志配置，监控集成，性能调优。",
+      "verificationCriteria": "后端API功能完整，静态文件服务正常，数据库操作无误，部署过程顺利，配置管理完善，文档清晰准确，系统运行稳定",
+      "analysisResult": "设计并实现COC跑团AI网页系统完整技术架构：采用Vue3+Flask技术栈，实现复杂COC游戏规则系统、多Agent智能体协作工作流、纯前端LLM API调用、现代化响应式UI。系统采用四层架构模式，支持角色管理、技能检定、剧本执行、AI辅助等核心功能，便于单机部署和用户自定义配置。"
+    }
+  ]
+}
